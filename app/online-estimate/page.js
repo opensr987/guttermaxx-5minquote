@@ -5,7 +5,7 @@ import "./web-estimate.css";
 // guttermaxx.com/online-estimate/ via /embed.js. Same form, gating, deck,
 // financing, discounts, booking and GHL placement as the go.guttermaxx.com
 // landing page (it runs the same landing.js); only the wrapper copy, the
-// LeafGuard guarantee + upload, and the prominent insurance notice differ.
+// LeafGuard guarantee + upload (small, under the before/after photos), and the prominent insurance notice differ.
 // #gmWebMode tells landing.js to open the deck with ?site=web.
 
 export const metadata = {
@@ -35,34 +35,6 @@ const BODY_HTML = `
     <li><b>3</b><span>We measure your home</span><small>up to 3 min</small></li>
     <li><b>4</b><span>See your price</span><small>right here</small></li>
   </ol>
-</div>
-</section>
-
-<section class="we-guarantee" id="guarantee">
-<div class="container">
-  <div class="we-g-card">
-    <div class="we-g-badge" aria-hidden="true"><b>10%</b><span>below</span></div>
-    <div class="we-g-body">
-      <h2>We Guarantee At Least 10% Below LeafGuard&rsquo;s Price!</h2>
-      <p class="we-g-fine">To qualify, provide a written LeafGuard&reg; estimate for your home, dated within the last 30 days, before signing with GutterMaxx. Our price will be at least 10% below LeafGuard&rsquo;s for the same scope of work: same footage, downspouts, and components. Your online estimate may be adjusted to match that scope.</p>
-    </div>
-  </div>
-
-  <div class="we-upload">
-    <label class="we-drop" id="lgDrop" for="lgFile">
-      <input type="file" id="lgFile" accept=".pdf,application/pdf,image/jpeg,image/png,.heic,.heif,image/heic,image/heif">
-      <svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="m9.5 13.5 2.5-2.5 2.5 2.5"/></svg>
-      <span class="we-drop-title">Upload your LeafGuard estimate</span>
-      <span class="we-drop-sub">Drag and drop it here, or tap to choose a file. PDF or a photo of the estimate, up to 25 MB.</span>
-      <span class="we-drop-btn">Choose file</span>
-      <span class="we-drop-file" id="lgFileName" hidden></span>
-    </label>
-    <label class="we-lg-consent">
-      <input type="checkbox" id="lgConsent">
-      <span>I am providing this LeafGuard estimate voluntarily and of my own free will. GutterMaxx did not request or solicit it.</span>
-    </label>
-    <p class="we-lg-status" id="lgStatus" role="status" aria-live="polite"></p>
-  </div>
 </div>
 </section>
 
@@ -210,6 +182,24 @@ const BODY_HTML = `
           <div class="mc-divider" aria-hidden="true"></div>
         </div>
         <p class="mc-caption"><b>4.9&#9733;</b> rated, 40,000+ homes protected</p>
+      </div>
+
+      <div class="we-comp" id="guarantee">
+        <div class="we-comp-kicker">Direct Competitor Guarantee:</div>
+        <p class="we-comp-head">We Guarantee At Least 10% Below LeafGuard&rsquo;s Price!</p>
+        <p class="we-comp-fine">To qualify, provide a written LeafGuard&reg; estimate for your home, dated within the last 30 days, before signing with GutterMaxx. Our price will be at least 10% below LeafGuard&rsquo;s for the same scope of work: same footage, downspouts, and components. Your online estimate may be adjusted to match that scope.</p>
+        <label class="we-drop" id="lgDrop" for="lgFile">
+          <input type="file" id="lgFile" accept=".pdf,application/pdf,image/jpeg,image/png,.heic,.heif,image/heic,image/heif">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="m9.5 13.5 2.5-2.5 2.5 2.5"/></svg>
+          <span class="we-drop-title">Upload LeafGuard estimate <small>(PDF or photo)</small></span>
+          <span class="we-drop-file" id="lgFileName" hidden></span>
+          <span class="we-drop-btn">Choose file</span>
+        </label>
+        <label class="we-lg-consent">
+          <input type="checkbox" id="lgConsent">
+          <span>I am providing this LeafGuard estimate voluntarily and of my own free will. GutterMaxx did not request or solicit it.</span>
+        </label>
+        <p class="we-lg-status" id="lgStatus" role="status" aria-live="polite"></p>
       </div>
 
       <div class="cta-stack">
