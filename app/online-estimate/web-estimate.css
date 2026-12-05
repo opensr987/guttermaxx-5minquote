@@ -20,7 +20,8 @@
 .we-g-badge{flex:0 0 auto;width:116px;height:116px;border-radius:50%;background:#00c257;color:#0d2f21;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-display);box-shadow:inset 0 0 0 5px rgba(255,255,255,.35)}
 .we-g-badge b{font-size:40px;line-height:1;font-weight:800}
 .we-g-badge span{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-.we-g-body h2{font-size:clamp(26px,3.6vw,42px);line-height:1.08;margin:0 0 10px;color:#fff}
+.we-g-body h2{font-size:clamp(24px,2.75vw,36px);line-height:1.1;margin:0 0 10px;color:#fff;text-wrap:balance}
+@media (min-width:900px){.we-g-body h2{white-space:nowrap}}
 .we-g-body sup{font-size:.45em;vertical-align:super}
 .we-g-fine{margin:0;color:#cfe9d8;font-size:clamp(14px,1.4vw,16px);line-height:1.45}
 
