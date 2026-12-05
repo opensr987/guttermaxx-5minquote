@@ -1202,11 +1202,16 @@
   // Local number for the limit message. The worker includes it in every 429
   // reply (by ZIP; never the toll-free line). Set by noteLimitPhone().
   var limitPhone = null;
+  // Website-only phone rules (Dec 5 2026): the worker sends its own wording
+  // for an app number or a second address; show that instead.
+  var websiteGateMsg = "";
   function noteLimitPhone(body) {
     if (body && body.phone_display) limitPhone = { display: body.phone_display, digits: body.phone_digits };
+    websiteGateMsg = body && (body.error === "app_number" || body.error === "second_address") && body.message ? String(body.message) : "";
   }
   function gateMessage(err) {
     var code = err && err.message;
+    if ((code === "RATE_LIMITED" || code === "WEBSITE_GATE") && websiteGateMsg) return websiteGateMsg;
     if (code === "RATE_LIMITED" && limitPhone) {
       return "You\u2019ve reached the limit of instant estimates for this phone number or device. Call us at " + limitPhone.display + " and we\u2019ll price it for you.";
     }
@@ -1584,6 +1589,10 @@
         trackStep("risk_pass", { request_id: pendingRequest && pendingRequest.request_id });
         setBtnLoading(btn, true, "Getting your estimate\u2026");
         return runQuoteStart().then(function () { setBtnLoading(btn, false); });
+      }
+      if (result.status === 422 && result.body && result.body.error === "app_number") {
+        noteLimitPhone(result.body);
+        throw new Error("WEBSITE_GATE");
       }
       if (result.status === 422 && result.body && result.body.error === "invalid_phone") {
         throw new Error("INVALID_PHONE");
