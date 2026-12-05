@@ -44,7 +44,7 @@ const BODY_HTML = `
     <div class="we-g-badge" aria-hidden="true"><b>10%</b><span>below</span></div>
     <div class="we-g-body">
       <h2>We Guarantee At Least 10% Below LeafGuard<sup>&reg;</sup> Price!</h2>
-      <p class="we-g-fine">Provide a written LeafGuard estimate for your home dated within 30 days. Our price will be at least 10% below it for the same scope of work.</p>
+      <p class="we-g-fine">To qualify, provide a written LeafGuard estimate for your home, dated within the last 30 days, before signing with GutterMaxx. Our price will be at least 10% below LeafGuard&rsquo;s for the same scope of work: same footage, downspouts, and components. Your online estimate may be adjusted to match that scope.</p>
     </div>
   </div>
 
