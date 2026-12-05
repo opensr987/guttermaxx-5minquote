@@ -63,3 +63,7 @@ body.deck-open{overflow:hidden!important}
 .we-lg-status.err{color:#b91c1c}
 .we-lg-status.ok{color:#047857}
 .we-comp .we-lg-consent span{font-size:11.5px!important;font-weight:500!important;line-height:1.35!important;color:#334155}
+/* Headline always on one line: scales with the card width. */
+.we-comp{container-type:inline-size}
+.we-comp .we-comp-head{white-space:nowrap;font-size:min(15px,3.65cqi);letter-spacing:-.005em}
+@media (max-width:480px){.we-comp{padding:11px 10px}}
