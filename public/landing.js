@@ -1134,6 +1134,39 @@
     }).catch(function (err) { console.error(err); return false; });
   };
 
+  /* ---------- Website: inside our area, but no aerial imagery ---------- */
+  // quote-start flags imagery:"none" when the ZIP is in our service area but
+  // Vexcel imagery covers less than 50% of it (owner, 2026-12-05). The lead is
+  // already held for manual review and the team emailed; the customer gets
+  // this message instead of the deck.
+  function showNoImageryNotice() {
+    var first = (leadData && leadData.first_name) ? ", " + leadData.first_name : "";
+    var html =
+      '<div class="gm-noimg-card" role="document">' +
+        '<div class="gm-noimg-icon" aria-hidden="true">&#10003;</div>' +
+        '<h3 id="gmNoImgTitle">Good news' + first.replace(/[<>&"]/g, "") + ' \u2014 you\u2019re definitely inside our service area.</h3>' +
+        '<p>Our aerial imagery doesn\u2019t cover this address yet, so your estimate needs a quick <b>manual review</b>. A GutterMaxx team member will reach out shortly with your estimate.</p>' +
+        '<button type="button" class="cta-btn cta-btn-primary" id="gmNoImgOk">OK, got it</button>' +
+      '</div>';
+    var m = document.createElement("div");
+    m.className = "gm-noimg-modal open";
+    m.setAttribute("role", "dialog");
+    m.setAttribute("aria-modal", "true");
+    m.setAttribute("aria-labelledby", "gmNoImgTitle");
+    m.innerHTML = html;
+    document.body.appendChild(m);
+    formContainer.classList.add("hide");
+    var done = document.createElement("div");
+    done.className = "gm-noimg-inline";
+    done.innerHTML = '<h3>You\u2019re inside our service area.</h3><p>Your estimate needs a quick manual review because our aerial imagery doesn\u2019t cover this address yet. We\u2019ll reach out shortly.</p>';
+    formContainer.parentNode.insertBefore(done, formContainer);
+    var cta = $("#mobileCta");
+    if (cta) { cta.classList.remove("show"); cta.dataset.done = "true"; }
+    var ok = m.querySelector("#gmNoImgOk");
+    ok.addEventListener("click", function () { m.parentNode && m.parentNode.removeChild(m); done.scrollIntoView({ block: "center" }); });
+    ok.focus();
+  }
+
   function showQuoteTransition() {
     formContainer.classList.add("hide");
     quoteTransition.classList.add("show");
@@ -1302,6 +1335,7 @@
         trackStep("estimate", { request_id: pendingRequest && pendingRequest.request_id, territory: pendingRequest && pendingRequest.territory });
         metaTrackLead(result.body.meta_pixel_id, result.body.meta_event_id);
         googleAdsTrackLead(result.body.submission_id);
+        if (result.body.imagery === "none") { showNoImageryNotice(); return; }
         showQuoteTransition();
         openDeck(result.body.submission_id);
         return;
@@ -1314,6 +1348,7 @@
         trackStep("estimate", { request_id: pendingRequest && pendingRequest.request_id, territory: pendingRequest && pendingRequest.territory });
         metaTrackLead(result.body.meta_pixel_id, result.body.meta_event_id);
         googleAdsTrackLead(result.body.submission_id);
+        if (result.body.imagery === "none") { showNoImageryNotice(); return; }
         showQuoteTransition();
         openDeck(result.body.submission_id);
         return;

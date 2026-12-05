@@ -40,7 +40,7 @@
   var embedded = window.parent && window.parent !== window;
   function post(msg) { if (embedded) try { window.parent.postMessage(Object.assign({ gm: "online-estimate" }, msg), "*"); } catch (e) {} }
   function fullNow() {
-    return document.body.classList.contains("deck-open") || !!document.querySelector(".otp-modal.open,.booking-modal.open,.lightbox.open,[role=dialog][style*='position:fixed']");
+    return document.body.classList.contains("deck-open") || !!document.querySelector(".otp-modal.open,.booking-modal.open,.lightbox.open,.gm-noimg-modal.open,[role=dialog][style*='position:fixed']");
   }
   var lastH = 0, lastFull = null;
   function report() {
