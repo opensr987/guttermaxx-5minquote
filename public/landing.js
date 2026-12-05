@@ -1085,7 +1085,7 @@
     frame.id = "deckFrame";
     frame.title = "Your GutterMaxx estimate";
     frame.setAttribute("allow", "autoplay; fullscreen");
-    frame.src = DECK_URL + "?sid=" + encodeURIComponent(submissionId) + (addr ? "&addr=" + encodeURIComponent(addr) : "");
+    frame.src = DECK_URL + "?sid=" + encodeURIComponent(submissionId) + (addr ? "&addr=" + encodeURIComponent(addr) : "") + (document.getElementById("gmWebMode") ? "&site=web" : "");
     overlay.appendChild(frame);
     document.body.appendChild(overlay);
     document.body.classList.add("deck-open");
